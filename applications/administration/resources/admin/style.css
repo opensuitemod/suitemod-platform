@@ -25,6 +25,12 @@
   --action: var(--brand);
   --link: var(--dark-link, #a2bdff);
 }
+/* Apply the foreground and background together when a brand preview or
+   theme changes. Interpolating them independently can erase contrast. */
+[data-slot="button"],
+[data-slot="input"] {
+  transition-property: box-shadow, transform;
+}
 .sm-header {
   padding-inline: 17px 24px;
 }

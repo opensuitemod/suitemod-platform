@@ -58,7 +58,17 @@ test("check rendered administration and guidance for accessibility regressions",
       await page
         .getByRole("button", { name: "Inventory", exact: true })
         .click();
-    if (path === "help") await page.getByLabel("Use dark theme").click();
+    if (path === "help") {
+      // Interpolating both colors can make the label disappear mid-switch.
+      await expect(
+        page.getByRole("button", { name: /Go to page/ }),
+      ).not.toHaveCSS(
+        "transition-property",
+        /(?:^|, )(?:all|color|background-color)(?:,|$)/,
+      );
+      await page.getByLabel("Use dark theme").click();
+      await expect(page.getByLabel("Use light theme")).toBeVisible();
+    }
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
