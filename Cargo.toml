@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/platform-core", "crates/platform-access", "examples/directory", "examples/export"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+suitemod-platform-access = { path = "crates/platform-access" }
+suitemod-platform-core = { path = "crates/platform-core" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

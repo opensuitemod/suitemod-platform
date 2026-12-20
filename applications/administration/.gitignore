@@ -1,0 +1,9 @@
+/target/
+.env
+/storage/
+/__pycache__/
+/node_modules/
+/public/build/
+/playwright-report/
+/test-results/
+/accounts.env

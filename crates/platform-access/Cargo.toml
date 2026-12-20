@@ -1,0 +1,13 @@
+[package]
+name = "suitemod-platform-access"
+description = "Check organization membership, application entry and action permissions in Suitemod Platform."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+suitemod-platform-core.workspace = true

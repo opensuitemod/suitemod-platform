@@ -1,0 +1,488 @@
+{
+  "specification_version": 1,
+  "rule": "platform.module-catalog",
+  "adapter": "tests/ModuleCatalogTest.php",
+  "cases": [
+    {
+      "id": "absent-package-is-not-exposed",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "example"
+          }
+        ],
+        "saved": {
+          "removed": true
+        },
+        "probe": "removed"
+      },
+      "expected": {
+        "saved": {
+          "example": false
+        },
+        "effective": {
+          "example": false
+        },
+        "probe": false
+      }
+    },
+    {
+      "id": "explicit-choice-overrides-disabled-default",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "example"
+          }
+        ],
+        "saved": {
+          "example": true
+        },
+        "probe": "example"
+      },
+      "expected": {
+        "saved": {
+          "example": true
+        },
+        "effective": {
+          "example": true
+        },
+        "probe": true
+      }
+    },
+    {
+      "id": "catalogs-do-not-share-activation",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "example"
+          }
+        ],
+        "saved": {},
+        "probe": "example"
+      },
+      "expected": {
+        "saved": {
+          "example": false
+        },
+        "effective": {
+          "example": false
+        },
+        "probe": false
+      }
+    },
+    {
+      "id": "enabled-default-is-respected",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "example",
+            "default": true
+          }
+        ],
+        "saved": {},
+        "probe": "example"
+      },
+      "expected": {
+        "saved": {
+          "example": true
+        },
+        "effective": {
+          "example": true
+        },
+        "probe": true
+      }
+    },
+    {
+      "id": "explicit-disable-overrides-enabled-default",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "example",
+            "default": true
+          }
+        ],
+        "saved": {
+          "example": false
+        },
+        "probe": "example"
+      },
+      "expected": {
+        "saved": {
+          "example": false
+        },
+        "effective": {
+          "example": false
+        },
+        "probe": false
+      }
+    },
+    {
+      "id": "missing-prerequisite-preserves-saved-choice",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "dependent",
+            "requires": [
+              "base"
+            ]
+          },
+          {
+            "id": "unrelated"
+          }
+        ],
+        "saved": {
+          "base": false,
+          "dependent": true,
+          "unrelated": true
+        },
+        "probe": "dependent"
+      },
+      "expected": {
+        "saved": {
+          "base": false,
+          "dependent": true,
+          "unrelated": true
+        },
+        "effective": {
+          "base": false,
+          "dependent": false,
+          "unrelated": true
+        },
+        "probe": false
+      }
+    },
+    {
+      "id": "restored-prerequisite-restores-access",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "dependent",
+            "requires": [
+              "base"
+            ]
+          }
+        ],
+        "saved": {
+          "base": true,
+          "dependent": true
+        },
+        "probe": "dependent"
+      },
+      "expected": {
+        "saved": {
+          "base": true,
+          "dependent": true
+        },
+        "effective": {
+          "base": true,
+          "dependent": true
+        },
+        "probe": true
+      }
+    },
+    {
+      "id": "transitive-prerequisite-is-enforced",
+      "input": {
+        "operation": "evaluate",
+        "modules": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "middle",
+            "requires": [
+              "base"
+            ]
+          },
+          {
+            "id": "leaf",
+            "requires": [
+              "middle"
+            ]
+          }
+        ],
+        "saved": {
+          "base": false,
+          "middle": true,
+          "leaf": true
+        },
+        "probe": "leaf"
+      },
+      "expected": {
+        "saved": {
+          "base": false,
+          "middle": true,
+          "leaf": true
+        },
+        "effective": {
+          "base": false,
+          "middle": false,
+          "leaf": false
+        },
+        "probe": false
+      }
+    },
+    {
+      "id": "empty-catalog-has-no-modules",
+      "input": {
+        "operation": "evaluate",
+        "modules": [],
+        "saved": {
+          "removed": true
+        },
+        "probe": "removed"
+      },
+      "expected": {
+        "saved": {},
+        "effective": {},
+        "probe": false
+      }
+    },
+    {
+      "id": "duplicate-identifiers-are-rejected",
+      "input": {
+        "operation": "construct",
+        "modules": [
+          {
+            "id": "same"
+          },
+          {
+            "id": "same"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "missing-dependency-is-rejected",
+      "input": {
+        "operation": "construct",
+        "modules": [
+          {
+            "id": "dependent",
+            "requires": [
+              "missing"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "dependency-cycle-is-rejected",
+      "input": {
+        "operation": "construct",
+        "modules": [
+          {
+            "id": "first",
+            "requires": [
+              "second"
+            ]
+          },
+          {
+            "id": "second",
+            "requires": [
+              "first"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "self-dependency-is-rejected",
+      "input": {
+        "operation": "construct",
+        "modules": [
+          {
+            "id": "first",
+            "requires": [
+              "first"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "invalid-default-combination-is-rejected",
+      "input": {
+        "operation": "construct",
+        "modules": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "dependent",
+            "default": true,
+            "requires": [
+              "base"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "valid-default-combination-is-accepted",
+      "input": {
+        "operation": "construct",
+        "modules": [
+          {
+            "id": "base",
+            "default": true
+          },
+          {
+            "id": "dependent",
+            "default": true,
+            "requires": [
+              "base"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true
+      }
+    },
+    {
+      "id": "valid-activation-is-accepted",
+      "input": {
+        "operation": "validate",
+        "modules": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "dependent",
+            "requires": [
+              "base"
+            ]
+          }
+        ],
+        "saved": {
+          "base": true,
+          "dependent": true
+        }
+      },
+      "expected": {
+        "accepted": true
+      }
+    },
+    {
+      "id": "dependent-cannot-be-enabled-alone",
+      "input": {
+        "operation": "validate",
+        "modules": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "dependent",
+            "requires": [
+              "base"
+            ]
+          }
+        ],
+        "saved": {
+          "base": false,
+          "dependent": true
+        }
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "unknown-module-cannot-be-saved",
+      "input": {
+        "operation": "validate",
+        "modules": [
+          {
+            "id": "base"
+          }
+        ],
+        "saved": {
+          "removed": true
+        }
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "integer-is-not-activation-boolean",
+      "input": {
+        "operation": "validate",
+        "modules": [
+          {
+            "id": "base"
+          }
+        ],
+        "saved": {
+          "base": 1
+        }
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "string-is-not-activation-boolean",
+      "input": {
+        "operation": "validate",
+        "modules": [
+          {
+            "id": "base"
+          }
+        ],
+        "saved": {
+          "base": "false"
+        }
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "null-is-not-activation-boolean",
+      "input": {
+        "operation": "validate",
+        "modules": [
+          {
+            "id": "base"
+          }
+        ],
+        "saved": {
+          "base": null
+        }
+      },
+      "expected": {
+        "accepted": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Staff directory{% endblock %} · Suitemod</title>
+<link rel="stylesheet" href="/staff.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/staff" aria-label="Suitemod home">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill="#8fe6bb" d="M2 8 15 1l13 7-7 4-6-3-6 3zM4 24l7-4 6 3 6-3 7 4-13 7z"/><path fill="white" d="m2 11 14 7 6-3 8 4-14 7-14-7zm28 2-6 3-8-4 6-3z"/></svg>
+      Suitemod
+    </a>
+    <span class="product">Platform</span>
+    {% if name %}<span class="user">{{ name }}</span>
+    <form method="post" action="/logout">{{ csrf_field() }}<button class="logout">Sign out</button></form>{% else %}<span class="local">Local demo</span>{% endif %}
+  </div>
+</header>
+<main class="wrap">{% block body %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "profile-tour",
+    "module": "Users",
+    "date": "2026-12-20",
+    "title": "Practice creating a user",
+    "body": "Open **Users → New user → Page help → Start guided tour**. The tour checks the name and email and stops before saving. Press **Escape** to pause."
+  },
+  {
+    "id": "permission-sources",
+    "module": "Access",
+    "date": "2026-12-19",
+    "title": "Trace a permission to its source",
+    "body": "Choose **Review access** on a user to see which roles and direct grants still give them access."
+  },
+  {
+    "id": "staff-export",
+    "module": "Staff",
+    "date": "2026-12-18",
+    "title": "Check your organization before exporting",
+    "body": "The Staff directory now shows **Export CSV** only when your selected organization allows it."
+  }
+]

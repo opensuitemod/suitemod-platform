@@ -1,0 +1,43 @@
+name: Verify Platform
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./verify.sh
+  administration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: suitemod-platform
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: opensuitemod/suitemod-ui
+          ref: fef01c5a74c4d78660a7f3329332cf445d323c7e # v0.1.0
+          path: suitemod-ui
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install browser dependencies
+        working-directory: suitemod-platform/applications/administration
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+      - name: Verify Staff, fresh installation, lending and Administration
+        working-directory: suitemod-platform/applications/administration
+        run: |
+          ./run.sh --test
+          ./run.sh --test-install
+          ./run.sh --test-lending
+          ./run.sh --test-admin

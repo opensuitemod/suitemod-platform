@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save recovery codes · Suitemod</title><link rel="stylesheet" href="/platform-login.css"><script src="/account.js" defer></script></head>
+<body><main><div class="brand">Suitemod Administration</div>
+<h1>Save your recovery codes</h1>
+<p>Keep these in a password manager or a locked place. Each code works once with your password. Any previous set has expired.</p>
+<pre id="codes">{% for item in codes %}{{ item }}
+{% endfor %}</pre>
+<button id="download">Download 10 codes</button><button id="print" class="secondary">Print this page</button>
+{% if offline %}<h2>Administrator emergency key</h2>
+<p>Store this key separately offline. It requires server access and is excluded from the download.</p><code id="offline">{{ offline }}</code>{% endif %}
+<form action="/administration/login"><label><input type="checkbox" required> I’ve saved my recovery details</label>
+<button>Continue to sign in</button></form></main></body></html>

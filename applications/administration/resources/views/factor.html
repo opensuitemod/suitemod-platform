@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-factor authentication · Suitemod</title><link rel="stylesheet" href="/platform-login.css"></head>
+<body><main>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="6"/><rect y="36" width="28" height="28" rx="6"/><rect x="36" y="36" width="28" height="28" rx="6"/><rect x="39" y="3" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="6"/></g></svg><b>suitemod</b> administration</div>
+<h1>Two-factor authentication</h1>
+<p>Open your authenticator app and enter the current six-digit code for Suitemod.</p>
+<form method="post" action="/administration/step-up">
+  {{ csrf_field() }}
+  {% if failed %}<p role="alert">That code didn’t work. Wait for a new code and try again.</p>{% endif %}
+  <label for="code">Authenticator code</label>
+  <input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus>
+  <button>Verify and sign in</button>
+</form>
+<p><a href="/administration/lost">Lost your authenticator?</a></p>
+<p><a href="/administration/login">Back to sign in</a></p>
+</main></body></html>

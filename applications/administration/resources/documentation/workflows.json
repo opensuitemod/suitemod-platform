@@ -1,0 +1,143 @@
+{
+  "home": {
+    "guide": "start",
+    "headings": [
+      "Check for an existing account"
+    ]
+  },
+  "users": {
+    "guide": "start",
+    "headings": [
+      "Check for an existing account"
+    ]
+  },
+  "staff": {
+    "guide": "staff",
+    "headings": [
+      "Select an organization"
+    ]
+  },
+  "users/view": {
+    "guide": "account",
+    "headings": [
+      "Confirm the account"
+    ]
+  },
+  "users/create": {
+    "guide": "profile",
+    "headings": [
+      "Check the sign-in details"
+    ]
+  },
+  "users/edit": {
+    "guide": "profile",
+    "headings": [
+      "Check the sign-in details"
+    ]
+  },
+  "users/access": {
+    "guide": "sources",
+    "headings": [
+      "Trace a permission"
+    ]
+  },
+  "roles": {
+    "guide": "role",
+    "headings": [
+      "Limit access by role"
+    ]
+  },
+  "roles/view": {
+    "guide": "role",
+    "headings": [
+      "Limit access by role"
+    ]
+  },
+  "roles/create": {
+    "guide": "role",
+    "headings": [
+      "Limit access by role"
+    ]
+  },
+  "roles/edit": {
+    "guide": "role",
+    "headings": [
+      "Limit access by role"
+    ]
+  },
+  "roles/permissions": {
+    "guide": "role",
+    "headings": [
+      "Limit access by role"
+    ]
+  },
+  "applications": {
+    "guide": "modules",
+    "headings": [
+      "Review prerequisites"
+    ]
+  },
+  "appearance": {
+    "guide": "colors",
+    "headings": [
+      "Check contrast"
+    ]
+  },
+  "organizations": {
+    "guide": "members",
+    "headings": [
+      "Choose the right organization"
+    ]
+  },
+  "organizations/view": {
+    "guide": "members",
+    "headings": [
+      "Choose the right organization"
+    ]
+  },
+  "security": {
+    "guide": "security",
+    "headings": [
+      "Check your sessions"
+    ]
+  },
+  "profile": {
+    "guide": "my-profile",
+    "headings": [
+      "Review your identity"
+    ]
+  },
+  "activity": {
+    "guide": "activity",
+    "headings": [
+      "Find the change"
+    ]
+  },
+  "authentication": {
+    "guide": "authentication",
+    "headings": [
+      "Check the provider"
+    ]
+  },
+  "delivery": {
+    "guide": "delivery",
+    "headings": [
+      "Find the latest message"
+    ]
+  },
+  "troubleshooting": {
+    "guide": "troubleshooting",
+    "headings": [
+      "Find a server error",
+      "Investigate a missing email"
+    ]
+  },
+  "lending": {
+    "guide": "equipment",
+    "headings": [
+      "Choose an organization",
+      "Record a checkout",
+      "Renew or return"
+    ]
+  }
+}

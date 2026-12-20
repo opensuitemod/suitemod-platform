@@ -1,0 +1,51 @@
+[package]
+name = "suitemod-administration"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+# Keep the beta framework and its lockfile out of the portable workspace.
+[workspace]
+resolver = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+admin = ["laravel-rust/inertia", "dep:totp-rs", "dep:sha2", "dep:rand", "dep:subtle", "dep:hex", "dep:base64","dep:laravel-openid-connect", "dep:webauthn-rs", "dep:reqwest", "dep:standardwebhooks", "dep:lettre", "dep:tokio", "dep:uuid", "dep:http-body-util"]
+fixtures = []
+lending = ["admin", "dep:equipment-lending"]
+
+[dependencies]
+equipment-lending = { path = "../lending", optional = true, features = ["renewals"] }
+base64 = {version="0.22",optional=true}
+http-body-util = {version="0.1", optional=true}
+laravel-openid-connect = { version = "=0.4.0", optional = true }
+webauthn-rs = { version = "0.6.3", default-features = false, features = ["danger-allow-state-serialisation"], optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"], optional = true }
+standardwebhooks = { version = "1.4.2", optional = true }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"], optional = true }
+tokio = { version = "1", features = ["time"], optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+hex = { version = "0.4", optional = true }
+totp-rs = { version = "6", features = ["gen_secret"], optional = true }
+sha2 = { version = "0.11", optional = true }
+rand = { version = "0.10", optional = true }
+subtle = { version = "2", optional = true }
+laravel-rust = { version = "=0.4.0", default-features = false, features = ["database-postgres", "minijinja"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+suitemod-platform-core = { path = "../../crates/platform-core" }
+suitemod-platform-access = { path = "../../crates/platform-access" }
+directory-export = { path = "../../examples/export" }
+
+[profile.dev]
+debug = 0
+
+[dependencies.directory-demo]
+path = "../../examples/directory"
+features = ["export"]
+
+[lib]
+name = "app"

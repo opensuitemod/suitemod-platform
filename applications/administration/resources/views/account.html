@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account security · Suitemod</title><link rel="stylesheet" href="/platform-login.css"><script src="/account.js" defer></script></head><body><main>
+<div class="brand">Suitemod Administration</div>
+<form method="post" {% if mode == "finish" %}action="/administration/finish"{% endif %}>{{ csrf_field() }}
+{% if mode == "approved" %}
+<h1>{{ "Recovery email queued" if complete else "First approval recorded" }}</h1>
+<p>{{ "The owner must confirm a new password and authenticator within 30 minutes." if complete else "A different recovery officer must verify the same account independently within 30 minutes." }}</p>
+{% elif mode in ["lost","replace","codes","assist","register","remove"] %}
+{% if mode == "lost" %}
+<h1>Lost your authenticator?</h1>
+<p>Use one saved code. This signs you out everywhere and removes passkeys. Keep your new authenticator ready.</p>
+<label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="username" required>
+{% elif mode == "assist" %}
+<h1>Approve account recovery</h1>
+<p>Two officers must independently verify this person using your institution’s recovery procedure. The second approval suspends all sign-ins and sends a setup code to the verified address.</p>
+<label for="target">Verified account email</label><input id="target" type="email" name="target" required>
+<label><input type="checkbox" required>I verified this person independently</label>
+{% elif mode == "codes" %}<h1>Replace recovery codes</h1><p>All saved codes and any emergency key will expire immediately.</p>
+
+{% elif mode == "register" %}<h1>Add a passkey</h1><label for="label">Device name</label><input id="label" name="label" maxlength="60" required>
+{% elif mode == "remove" %}<h1>Remove passkey</h1><input type="hidden" name="target" value="{{ target }}">
+{% else %}<h1>Replace authenticator</h1><p>Confirm with the current app first. Keep it until the replacement works.</p>{% endif %}
+<label for="password">Current password</label><input id="password" name="password" type="password" required autocomplete="current-password">
+{% if mode == "lost" %}<label for="recovery">Saved recovery code</label><input id="recovery" name="recovery" autocomplete="off" required>
+{% else %}<label for="code">Authenticator code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" {% if not demo %}required{% endif %}>{% endif %}
+<button>Continue</button><p id="feedback" role="alert"></p>
+{% elif mode == "recover" %}
+<h1>Reset your password</h1>
+<p>If your address is verified, we’ll send a password reset code. If your invitation expired, we’ll send a new invitation.</p>
+<label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" required>
+<button>Request code</button>
+{% else %}
+{% if mode == "claim" %}
+<h1>Confirm your account</h1>
+<p>Paste the code from your email. It expires after 30 minutes. For email verification alone, leave the other fields empty.</p>
+<label for="token">Email code</label><input name="token" id="token" autocomplete="off" required>
+<label for="password">New password for invitations and resets</label><input id="password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+{% elif mode == "finish" %}<h1>Confirm new authenticator</h1><p>You have five minutes and one attempt. If you lose this page, start again with another saved code or your current app.</p>
+{% else %}
+<h1>Set up an authenticator</h1>
+<label for="password">Current password</label><input id="password" name="password" type="password" required autocomplete="current-password">
+{% endif %}
+{% if mode == "claim" %}<details><summary>Invitation or approved recovery? Set up an authenticator</summary>{% endif %}
+<p>Add this setup key to your authenticator app. Choose time-based codes and enter the current six digits. Wait for the next code before signing in.</p>
+<code id="setup-key">{{ key }}</code>
+<label for="code">Authenticator code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}">
+{% if mode == "claim" %}</details>{% endif %}
+<button>Confirm</button>
+{% endif %}
+</form><p><a href="/administration/login">Back to sign in</a></p></main></body></html>

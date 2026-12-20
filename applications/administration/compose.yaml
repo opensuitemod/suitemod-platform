@@ -1,0 +1,53 @@
+services:
+  database:
+    image: postgres:19.0-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+    environment:
+      POSTGRES_PASSWORD: ${PREVIEW_DB_PASSWORD:?Use the preview launcher}
+      POSTGRES_DB: suitemod_staff_test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "postgres", "-d", "suitemod_staff_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  administration:
+    image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    working_dir: /srv
+    volumes:
+      - ./app:/srv:ro
+    tmpfs:
+      - /tmp
+      - /srv/storage:uid=65534,gid=65534
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PREVIEW_PORT:?Use the preview launcher}:8080"
+    environment:
+      APP_NAME: Suitemod
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: ${PREVIEW_KEY:?Use the preview launcher}
+      APP_URL: http://localhost:${PREVIEW_PORT}
+      DB_CONNECTION: postgres
+      DATABASE_URL: postgres://postgres:${PREVIEW_DB_PASSWORD}@database:5432/suitemod_staff_test
+      SESSION_DRIVER: database
+      SUITEMOD_MAIL_DIR: /srv/storage/mail
+      CACHE_STORE: database
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: error
+      STAFF_DEMO_PASSWORD: ${PREVIEW_LOGIN:?Use the preview launcher}
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        mkdir -m 700 /srv/storage/mail
+        ./suitemod migrate
+        ./suitemod db:seed
+        unset STAFF_DEMO_PASSWORD
+        exec ./suitemod serve --host 0.0.0.0 --port 8080

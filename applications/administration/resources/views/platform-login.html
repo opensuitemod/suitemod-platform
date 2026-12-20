@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Suitemod Administration</title><link rel="stylesheet" href="/platform-login.css"><script src="/account.js" defer></script></head>
+<body>
+<main>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="6"/><rect y="36" width="28" height="28" rx="6"/><rect x="36" y="36" width="28" height="28" rx="6"/><rect x="39" y="3" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="6"/></g></svg><b>suitemod</b> administration</div>
+  <h1>Sign in</h1>
+  <form method="post" action="/administration/login">{{ csrf_field() }}
+  {% if login_error %}<p role="alert">{{ login_error }}</p>{% elif errors|length %}<p role="alert">Check your email and password and try again.</p>{% endif %}
+  <label for="email">Email address</label>
+  <input type="email" name="email" id="email" {% if demo %}value="avery@example.test"{% endif %} autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" name="password" autocomplete="current-password" required>
+  <button>Sign in</button>
+  {% if passkeys %}<button id="passkey" type="button" class="secondary" hidden>Use a passkey</button><p id="feedback" role="alert"></p>{% endif %}
+  </form>
+  {% if demo %}<p>Use the temporary password in your terminal.</p>{% endif %}
+  <p><a href="/administration/recover">Forgot password?</a> · <a href="/administration/claim">Use invitation or reset code</a></p>
+  {% if oidc %}<form method="post" action="/administration/oidc">{{ csrf_field() }}<button class="secondary">Continue with organization</button></form>{% endif %}
+  {% if gateway %}<form method="post" action="/administration/external">{{ csrf_field() }}<button>Sign in with your organization</button></form>{% endif %}
+</main></body></html>

@@ -1,0 +1,335 @@
+[
+  {
+    "id": "start",
+    "title": "Give a colleague access",
+    "contexts": [
+      "home",
+      "users"
+    ],
+    "body": "## Check for an existing account\n\nSearch **Users** by email before creating a second account. If you find an inactive account, confirm who owns it before reactivating it.\n\nSelect a name for details. Use the pencil on the right to edit. **More actions** lets you copy the email or change account status when permitted. To reuse a filter, select **View**, name the view and save it. Saved views stay in this browser and exclude search text.\n\nOpen **Review access** to check the person's current roles. For a new colleague, create the profile first, then return to Users and assign a role.\n\n[Check permission sources](?guide=sources) to understand why an account still has access.",
+    "steps": [],
+    "module": "Users",
+    "tours": {
+      "home": [
+        {
+          "target": "review-directory",
+          "text": "Open Review user access to check for an existing account.",
+          "advanceOn": "click",
+          "nextContext": "users"
+        }
+      ],
+      "users": [
+        {
+          "target": "directory-search",
+          "text": "Search by email before creating an account. If the person already exists, pause here and review their access."
+        },
+        {
+          "target": "new-user",
+          "text": "For a new colleague, choose New user. The profile form has its own optional tour.",
+          "advanceOn": "click"
+        }
+      ]
+    },
+    "action": {
+      "href": "/administration/users",
+      "label": "Open Users"
+    }
+  },
+  {
+    "id": "staff",
+    "title": "Check the organization before exporting",
+    "contexts": [
+      "staff"
+    ],
+    "body": "## Select an organization\n\nChoose the organization above the directory. Switching organizations changes the people you see and can change what you can do.\n\n**Export CSV** appears only where you have export access. It downloads the directory for the selected organization.",
+    "steps": [],
+    "module": "Staff"
+  },
+  {
+    "id": "account",
+    "title": "Review a user before editing",
+    "contexts": [
+      "users/view"
+    ],
+    "body": "## Confirm the account\n\nCheck the email and status to confirm you have the right person. **Edit user** changes the profile. **Access** shows the sources of permissions and the account history. Platform administrator accounts are protected.",
+    "steps": [],
+    "module": "Users"
+  },
+  {
+    "id": "profile",
+    "title": "Set up a user profile",
+    "contexts": [
+      "users/create",
+      "users/edit"
+    ],
+    "body": "## Check the sign-in details\n\nA profile identifies someone across applications. Assign roles separately in **Users → Review access**.\n\nInvitations expire after 30 minutes. The recipient sets a password of at least 12 characters and connects an authenticator. An invitation alone gives no administrative authority. To delegate, open **Access → Administrative responsibilities**.",
+    "steps": [
+      {
+        "target": "name",
+        "text": "Enter the name your team will recognize."
+      },
+      {
+        "target": "email",
+        "text": "Confirm the sign-in email belongs to this person."
+      },
+      {
+        "target": "active",
+        "text": "Check whether the account should be active. Save when ready."
+      }
+    ],
+    "module": "Users",
+    "tours": {
+      "users/create": [
+        {
+          "target": "name",
+          "text": "Enter the name your team will recognize.",
+          "advanceOn": "valid"
+        },
+        {
+          "target": "email",
+          "text": "Confirm the sign-in email belongs to this person.",
+          "advanceOn": "valid"
+        },
+        {
+          "target": "active",
+          "text": "Review the account status. Finish the tour, then save when you are ready."
+        }
+      ],
+      "users/edit": [
+        {
+          "target": "name",
+          "text": "Enter the name your team will recognize.",
+          "advanceOn": "valid"
+        },
+        {
+          "target": "email",
+          "text": "Confirm the sign-in email belongs to this person.",
+          "advanceOn": "valid"
+        },
+        {
+          "target": "active",
+          "text": "Review the account status. Finish the tour, then save when you are ready."
+        }
+      ]
+    }
+  },
+  {
+    "id": "sources",
+    "title": "Why does someone still have access?",
+    "contexts": [
+      "users/access"
+    ],
+    "body": "## Trace a permission\n\nA permission can come from several roles or a direct grant. Removing one role leaves the other sources intact.\n\nTry **Maya Chen** in the sample directory. Remove Receiving clerk, save, then check why she can still view unit costs. Restore the role after your review.",
+    "steps": [
+      {
+        "target": "sources",
+        "text": "Check the saved sources under Application access."
+      },
+      {
+        "target": "roles",
+        "text": "Inspect the assigned roles before making changes."
+      },
+      {
+        "target": "direct",
+        "text": "Expand an application to check direct permissions. Save any changes and review the result."
+      }
+    ],
+    "module": "Access",
+    "tours": {
+      "users/access": [
+        {
+          "target": "sources",
+          "text": "Check the saved sources under Application access."
+        },
+        {
+          "target": "roles",
+          "text": "Inspect the assigned roles before making changes."
+        },
+        {
+          "target": "direct",
+          "text": "Expand an application to check direct permissions. Save any changes and review the result."
+        }
+      ]
+    }
+  },
+  {
+    "id": "role",
+    "title": "Choose permissions for a role",
+    "contexts": [
+      "roles",
+      "roles/view",
+      "roles/create",
+      "roles/edit",
+      "roles/permissions"
+    ],
+    "body": "## Limit access by role\n\nSelect a role name for details or the pencil to rename a custom role. **More actions** lets you copy the role link or delete an unused custom role.\n\nFrom **Roles & permissions**, create a role for one application. The application is fixed after creation. Open **Permissions** on the new row.\n\nFor example, an Inventory assistant who only checks quantities may need **view stock**. Leave cost access unchecked unless their job requires it. Changes affect everyone assigned to the role. Standard roles are protected.",
+    "steps": [],
+    "module": "Access"
+  },
+  {
+    "id": "modules",
+    "title": "Check module dependencies",
+    "contexts": [
+      "applications"
+    ],
+    "body": "## Review prerequisites\n\nChoose an installed application and inspect its switches. The demo includes Inventory. A module may depend on another module. Before disabling a prerequisite, turn off its dependents too. Save once to apply the group of changes.\n\nDisabling an application keeps its settings. Review permissions separately when bringing it back.",
+    "steps": [
+      {
+        "target": "applications",
+        "text": "Select the application whose modules you want to inspect."
+      },
+      {
+        "target": "settings",
+        "text": "Review prerequisites before changing switches."
+      }
+    ],
+    "module": "Applications",
+    "tours": {
+      "applications": [
+        {
+          "target": "applications",
+          "text": "Select the application whose modules you want to inspect.",
+          "advanceOn": "click"
+        },
+        {
+          "target": "settings",
+          "text": "Review prerequisites before changing switches."
+        }
+      ]
+    }
+  },
+  {
+    "id": "colors",
+    "title": "Preview a panel color",
+    "contexts": [
+      "appearance"
+    ],
+    "body": "## Check contrast\n\nPick a swatch and preview it on another page. Check links and the selected sidebar item in light and dark themes. Return to **Appearance** to save the shared color.",
+    "steps": [
+      {
+        "target": "colors",
+        "text": "Choose a color and check that the controls are easy to read."
+      }
+    ],
+    "module": "Appearance",
+    "tours": {
+      "appearance": [
+        {
+          "target": "colors",
+          "text": "Choose a suggested color to preview it."
+        },
+        {
+          "target": "custom-color",
+          "text": "Try a custom color or finish the tour to keep the current preview.",
+          "advanceOn": "change"
+        }
+      ]
+    }
+  },
+  {
+    "id": "members",
+    "title": "Manage organization membership",
+    "contexts": [
+      "organizations",
+      "organizations/view"
+    ],
+    "module": "Access",
+    "steps": [],
+    "body": "## Choose the right organization\n\nSelect the organization and search for a member. Expand their name to check membership status. Suspending a membership preserves its roles and leaves other organizations unchanged.\n\nTo add a person, open **Users**, select **Access**, then choose the organization. An active membership alone grants no application permissions. Only a full administrator can change role assignments here."
+  },
+  {
+    "id": "security",
+    "title": "Protect your sign-in",
+    "contexts": [
+      "security"
+    ],
+    "module": "Account",
+    "steps": [],
+    "body": "## Check your sessions\n\nOpen **Security & sessions** from the account menu. Sign out unfamiliar browsers. Verify your email before requesting a password reset.\n\n## Sign in on a new device\n\nEnter your email and password. When prompted, open your authenticator app and enter the current six digits. If you just used that code, wait for the next one. A passkey lets you confirm with your device instead.\n\n## Keep a backup\n\nSave the recovery codes privately. Generating new codes replaces the old set. If you still have your phone, use **Replace authenticator** and confirm the new app before discarding the old one.\n\nLost the phone? Choose **Lost your authenticator?** on the second sign-in screen. Use your password and one saved code. This removes passkeys and signs you out everywhere. Finish setup within five minutes. A password reset alone cannot replace your authenticator. For organization-only accounts, contact your provider.\n\n## Review notifications\n\nOpen the bell in the header to review changes to your account. A closed envelope means unread. Opening the title marks that notification as read and shows an open envelope. Select the envelope to switch between read and unread. Dismissing it removes it from your inbox. Under **Security & sessions**, verify your email to receive optional access updates by email. Security alerts are separate."
+  },
+  {
+    "id": "my-profile",
+    "title": "Update your display name",
+    "contexts": [
+      "profile"
+    ],
+    "module": "Account",
+    "steps": [],
+    "body": "## Review your identity\n\nOpen **My profile** from the account menu. Check your email address, enter the name colleagues should see and save. Changing the display name keeps the same account and permissions. Check **My assignments** to review roles, direct permissions and memberships after an access notification."
+  },
+  {
+    "id": "activity",
+    "title": "Investigate an access change",
+    "contexts": [
+      "activity"
+    ],
+    "module": "Access",
+    "steps": [],
+    "body": "## Find the change\n\nFilter the latest 100 events by date in UTC or type of change. Search for the person or permission. Open an event to compare the previous and saved values. Check their current access separately, since a later change can override an earlier decision."
+  },
+  {
+    "id": "authentication",
+    "title": "Check organization sign-in",
+    "contexts": [
+      "authentication"
+    ],
+    "module": "Account",
+    "steps": [],
+    "body": "## Check the provider\n\nUse the exact callback URL displayed in **Authentication**. Ask your operator to check the issuer, scope and client settings. Every account needs an explicit issuer and subject mapping. An email address alone never grants access.\n\n## Recover an account\n\nTwo officers must verify the owner independently and approve the same verified address within 30 minutes. A protected administrator must use the offline key instead. Never ask for a password or saved code."
+  },
+  {
+    "id": "delivery",
+    "title": "Trace an account email",
+    "contexts": [
+      "delivery"
+    ],
+    "module": "Account",
+    "steps": [],
+    "body": "## Find the latest message\n\nOpen **Troubleshooting** and select **Email delivery**. Search by name, purpose or status. File delivery stays on this server. With a provider, accepted means it received the request. Check for later bounce or delivery events.\n\n## Replace an expired code\n\nConfirm the address first. **Send new code** replaces an outstanding invitation, reset or verification after one minute. For a pending invitation you can also open the person’s profile in **Users**. Only the newest code works. Ask the operator to check the worker for long delays or investigate a suppressed address before retrying."
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Investigate an operational failure",
+    "contexts": [
+      "troubleshooting"
+    ],
+    "module": "Account",
+    "steps": [],
+    "body": "## Find a server error\n\nIn **Troubleshooting**, use **Logs** to search by area, time in UTC or HTTP status. A 429 means too many requests. Wait before trying again. For repeated server errors, give the operator the time, area and status so they can check the server logs. Never share passwords or codes.\n\n## Investigate a missing email\n\nOpen **Failed jobs** to see account emails that failed, are retrying or are overdue. Check the worker before requesting another message. In **Email delivery**, confirm the latest status for the intended recipient before sending a replacement."
+  },
+  {
+    "id": "equipment",
+    "title": "Check out and return equipment",
+    "contexts": [
+      "lending"
+    ],
+    "body": "## Choose an organization\n\nSelect the organization that owns the item. Search by asset tag to tell identical items apart. Choose **Available** to find items ready to lend.\n\n## Record a checkout\n\nSelect **Check out**, choose an active member and confirm. The loan is due in seven days. The borrower can find the due date in **My profile** if they have access to Equipment lending.\n\n## Renew or return\n\n**On loan** includes overdue items. **Renew** adds seven days to the original due date, once per loan, when enabled. Select **Return** only after receiving the item. If another clerk changed the loan, refresh to see the latest record.",
+    "steps": [
+      {
+        "target": "branch",
+        "text": "Confirm which organization owns the equipment."
+      },
+      {
+        "target": "loan-status",
+        "text": "Choose Overdue to see which items need following up."
+      }
+    ],
+    "module": "Equipment lending",
+    "tours": {
+      "lending": [
+        {
+          "target": "branch",
+          "text": "Check the organization first. The same tag can identify different items at different locations."
+        },
+        {
+          "target": "loan-status",
+          "text": "Available shows items ready for checkout. On loan includes overdue items."
+        },
+        {
+          "target": "asset-search",
+          "text": "Search by asset tag to find a specific item, or enter a borrower’s name to see their loans."
+        }
+      ]
+    }
+  }
+]

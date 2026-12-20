@@ -1,0 +1,19 @@
+[package]
+name = "equipment-lending"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# A separate consumer with its own lockfile and no workspace inheritance.
+[workspace]
+
+[dependencies]
+suitemod-platform-access = { path = "../../crates/platform-access" }
+suitemod-platform-core = { path = "../../crates/platform-core" }
+
+[features]
+renewals = []
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,187 @@
+.lending .toolbar {
+  justify-content: space-between;
+}
+.lending select,
+.loan-dialog select {
+  height: 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  max-width: 100%;
+  color: var(--ink);
+}
+.loan-filters,
+.loan-actions,
+.loan-dialog footer,
+.loan-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.loan-actions,
+.loan-dialog footer {
+  justify-content: flex-end;
+}
+.loan-filters {
+  gap: 20px;
+  padding: 0 16px;
+  flex-wrap: wrap;
+}
+.loan-filters button {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 560;
+  padding: 7px 0 12px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.loan-filters button:hover,
+.loan-filters button[aria-pressed="true"] {
+  color: var(--link);
+  border-color: currentColor;
+}
+.loan-filters span {
+  font-size: 12px;
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+  background: var(--wash);
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.lending small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 460;
+  margin-top: 2px;
+}
+.lending .sm-table td {
+  overflow-wrap: anywhere;
+}
+.lending strong {
+  font-weight: 590;
+}
+.loan-status {
+  font-size: 13px;
+  gap: 6px;
+  font-weight: 540;
+  white-space: nowrap;
+  color: var(--link);
+}
+.loan-status.late,
+.loan-dialog [role="alert"] {
+  color: var(--warn);
+}
+.loan-status.available {
+  color: var(--good);
+}
+.loan-dialog {
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: min(420px, calc(100% - 28px));
+  overflow-wrap: anywhere;
+}
+.loan-dialog::backdrop {
+  background: rgb(10 17 32 / 45%);
+}
+.loan-dialog label {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  font-weight: 560;
+}
+.loan-dialog select {
+  font-weight: 400;
+}
+.loan-dialog footer {
+  margin-top: 24px;
+}
+@container (max-width:540px) {
+  .lending .toolbar .search-field,
+  .lending .toolbar select {
+    flex: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+  .lending .toolbar select {
+    order: -1;
+  }
+  .loan-filters {
+    padding: 0 10px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .loan-filters span {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .lending .sm-table tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+  .lending .sm-table td[data-column] {
+    min-width: 0;
+  }
+  .lending .sm-table td[data-column]::before {
+    display: none;
+  }
+  .lending .sm-table td[data-column="borrower"] {
+    justify-content: start;
+    text-align: left;
+    color: var(--muted);
+  }
+  .lending .sm-table td[data-column="due"] {
+    display: block;
+  }
+  .lending .sm-table td[data-column="actions"] {
+    grid-column: 1/-1;
+    justify-content: end;
+  }
+  .lending .sm-table td[data-column="status"] {
+    align-items: start;
+  }
+  .loan-actions button {
+    min-height: 38px;
+  }
+}
+
+.lending .loan-actions {
+  width: 100%;
+}
+.lending .sm-table th:last-child {
+  text-align: right;
+}
+@media (max-width: 840px) {
+  .lending .sm-table td[data-column="due"] {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+@media (min-width: 841px) {
+  @container (max-width:790px) {
+    .lending .sm-table td[data-column],
+    .lending .sm-table th {
+      padding-inline: 7px;
+    }
+    .lending .sm-table :is(th, td):first-child {
+      padding-left: 12px;
+    }
+    .lending .sm-table :is(th, td):last-child {
+      padding-right: 12px;
+    }
+    .loan-actions {
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .loan-actions button {
+      padding-inline: 7px;
+    }
+  }
+}

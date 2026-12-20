@@ -1,0 +1,50 @@
+{% extends "layout" %}
+{% block body %}
+<nav aria-label="Workspaces">
+{% for choice in choices %}<a href="/staff/{{ choice.id }}" {% if choice.id == org %}aria-current="page"{% endif %}>{{ choice.name }}</a>{% endfor %}
+</nav>
+<section class="heading">
+  <div><div class="eyebrow">{{ company }}</div><h1>Staff directory</h1></div>
+  {% if can_export %}
+  <a class="primary" href="/staff/{{ org }}/directory.csv" download>
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    Export CSV
+  </a>
+  {% endif %}
+</section>
+<div class="panel">
+  <div class="tools">
+    <strong id="count" aria-live="polite">{{ staff|length }} people</strong>
+    <input type="search" id="search" placeholder="Search name, role or team" aria-label="Search staff">
+  </div>
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Job title</th><th scope="col">Team</th></tr></thead>
+    <tbody>{% for person in staff %}<tr>
+      <td><span class="initial" aria-hidden="true">{{ person.name|first }}</span>{{ person.name }}</td>
+      <td>{{ person.job_title }}</td><td><span class="team">{{ person.team }}</span></td>
+    </tr>{% endfor %}</tbody>
+  </table>
+</div>
+<section class="settings">
+  <div><strong>CSV exports</strong>
+  <p>{% if not enabled %}Exports are disabled for {{ company }}.{% elif can_export %}Your role can download the full directory for {{ company }}.{% else %}You have view-only access to this directory.{% endif %}</p></div>
+  {% if can_manage %}<form method="post" action="/staff/{{ org }}/exports">{{ csrf_field() }}
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <input type="hidden" name="enabled" value="{{ 'false' if enabled else 'true' }}">
+    <button class="secondary">{{ 'Disable exports' if enabled else 'Enable exports' }}</button>
+  </form>{% endif %}
+</section>
+<script>
+const search = document.getElementById('search');
+const rows = Array.from(document.querySelectorAll('tbody tr'));
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLowerCase();
+  let count = 0;
+  for (const row of rows) {
+    row.hidden = !row.textContent.toLowerCase().includes(query);
+    if (!row.hidden) count++;
+  }
+  document.getElementById('count').textContent = count + (count === 1 ? ' person' : ' people');
+});
+</script>
+{% endblock %}

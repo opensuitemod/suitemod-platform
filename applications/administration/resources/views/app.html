@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration · Suitemod</title>
+  <script>if(localStorage.getItem("suitemod.theme")==="dark")document.documentElement.classList.add("dark")</script>
+  {{ vite("resources/admin/app.tsx") }}
+  {{ inertia_head }}
+</head>
+<body>{{ inertia }}</body>
+</html>

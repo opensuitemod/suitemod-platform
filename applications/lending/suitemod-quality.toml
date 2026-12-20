@@ -1,0 +1,4 @@
+name = "equipment-lending"
+
+[rust]
+path = "."

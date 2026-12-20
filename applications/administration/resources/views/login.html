@@ -1,0 +1,27 @@
+{% extends "layout" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<div class="login">
+<section class="intro">
+  <div class="eyebrow">Staff directory</div>
+  <h1>One account.<br>Two workspaces.</h1>
+  <p>Sign in as Avery to compare export access at Harbor Works and Summit Studios. Sam can view the Harbor directory only.</p>
+  <div class="cards">
+    <span class="initial">HW</span><strong>Harbor Works</strong><span>6 people</span>
+    <span class="initial">SS</span><strong>Summit Studios</strong><span>3 people</span>
+  </div>
+</section>
+<form class="panel sign" action="/login" method="post">
+  {{ csrf_field() }}
+  <h2>Sign in</h2>
+  <p>Use the temporary password printed by the local demo.</p>
+  {% if errors|length %}<p role="alert">Sign-in failed. Check your details and try again.</p>{% endif %}
+  <label for="email">Email address</label>
+  <input type="email" name="email" id="email" autocomplete="username" value="avery@example.test" required>
+  <label for="password">Password</label>
+  <input type="password" name="password" id="password" autocomplete="current-password" required>
+  <button class="primary">Sign in</button>
+  <small>Reader account · sam@example.test</small>
+</form>
+</div>
+{% endblock %}
