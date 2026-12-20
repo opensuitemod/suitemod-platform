@@ -1,10 +1,18 @@
 # Suitemod Platform
 
-Compose Rust applications from independently developed modules. The host chooses which packages to include, each organization keeps its own settings, and Platform checks whether a feature and its prerequisites are available.
+[![Latest GitHub release](https://img.shields.io/github/v/release/opensuitemod/suitemod-platform?logo=github&color=2757cc)](https://github.com/opensuitemod/suitemod-platform/releases/latest)
+[![GitHub Actions on main](https://github.com/opensuitemod/suitemod-platform/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/opensuitemod/suitemod-platform/actions/workflows/verify.yml)
+[![Rust edition 2024](https://img.shields.io/badge/Rust-2024-9a4522?logo=rust)](https://github.com/opensuitemod/suitemod-platform/blob/main/Cargo.toml)
+[![MIT license](https://img.shields.io/github/license/opensuitemod/suitemod-platform?color=53657d)](https://github.com/opensuitemod/suitemod-platform/blob/main/LICENSE)
 
-Version 0.1.0 is the first Rust release. Its APIs may change before 1.0. Existing PHP installations have no automatic upgrade path. The core runs in memory using the Rust standard library. The optional access crate checks application entry and action permissions. A host supplies authentication, membership data, record scope, storage and presentation. [Suitemod Platform Administration](applications/administration/README.md) provides a Rust and React host for managing shared accounts and access.
+Build modular Rust applications that share identity and permissions. Choose which modules ship with the host, let each organization enable its own features, and explain why a user can or cannot perform an action.
 
-[Open the web demo](applications/administration/README.md) · [Configure account services](applications/administration/ACCOUNTS.md) · [Run the CLI](#run-the-demo) · [Integrate the core](docs/index.md) · [Check access](docs/access.md) · [Verify a change](#verify-a-change) · [MIT license](LICENSE)
+[Run the Rust example](#run-the-demo) · [Try Administration](#try-the-web-application) · [Integration guide](docs/index.md) · [Register a module](docs/registration.md) · [Account setup](applications/administration/ACCOUNTS.md)
+
+**Two ways to use Platform**
+
+- **Embed the crates.** The in-memory core uses only the Rust standard library. The optional [access crate](docs/access.md) checks application entry and permissions. Your host supplies authentication, membership, record scope and storage.
+- **Run the application.** [Platform Administration](applications/administration/README.md) combines Laravel Rust, PostgreSQL and [Suitemod UI](https://github.com/opensuitemod/suitemod-ui) to manage accounts, roles and modules across organizations.
 
 ## What you can do
 
@@ -19,18 +27,28 @@ Version 0.1.0 is the first Rust release. Its APIs may change before 1.0. Existin
 | [Manage shared access](applications/administration/README.md) | Invite a colleague, delegate management of one organization, and see which permissions come from roles or direct grants. |
 | [Review changes](applications/administration/src/administration/history.rs) | Check who changed a membership, compare grants and trace an action back to the person affected. |
 
+## Why can the same person export in only one organization?
+
+In this fictional directory, an administrator reviews access for Avery Morgan, an operations lead. Avery can open the staff directory in both organizations. Harbor Works allows CSV exports. Summit Studios has disabled the export module, so the role alone cannot grant access.
+
+![The access review compares Avery’s role, direct permissions and export availability in Harbor Works and Summit Studios](applications/administration/docs/organization-access.png)
+
+[Follow the access review](applications/administration/README.md#review-access-across-organizations) · [See how decisions are evaluated](docs/index.md#read-a-decision)
+
 ## Try the web application
 
 The [Administration application](applications/administration/README.md) runs on Laravel Rust. Manage users, review where permissions come from, toggle modules and preview appearance changes against a disposable PostgreSQL database. Open a [personal notification](applications/administration/README.md#review-a-notification) to review your assignments or use [Troubleshooting](applications/administration/ACCOUNTS.md#troubleshooting) to investigate missing invitations. Switch to the [Staff directory](applications/administration/docs/staff.png) to compare directory and export access across two organizations.
 
-Clone the matching [Suitemod UI](https://github.com/opensuitemod/suitemod-ui/tree/v0.1.0) release beside Platform. From the root of this checkout, run
+Install rustup, a linker, Python 3.10+, Docker and Node 24 with npm. Clone the matching [Suitemod UI](https://github.com/opensuitemod/suitemod-ui/tree/v0.1.0) release beside Platform. From a new directory, run the following commands. Skip either clone if that checkout already exists.
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/opensuitemod/suitemod-ui.git ../suitemod-ui
+git clone --depth 1 --branch v0.1.0 https://github.com/opensuitemod/suitemod-platform.git
+git clone --depth 1 --branch v0.1.0 https://github.com/opensuitemod/suitemod-ui.git
+cd suitemod-platform
 ./applications/administration/run.sh
 ```
 
-Use rustup, a linker, Python 3.10+, Docker, Node 24 and a neighboring `suitemod-ui` checkout with Admin and Guidance. For an independent Staff directory with two organizations, run `./applications/administration/run.sh --staff`. Staff needs only Rust, Python and Docker.
+For an independent Staff directory with two organizations, run `./applications/administration/run.sh --staff`. Staff needs only Rust, Python and Docker.
 
 ## Bring your own application
 
@@ -43,9 +61,11 @@ cargo run --locked --manifest-path applications/lending/Cargo.toml --features re
 
 ## Run the demo
 
-Use a checkout with [rustup](https://rustup.rs/) and a system linker. From the repository root, run the same fictional staff directory with and without the optional export package. Rustup reads the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml).
+Use [rustup](https://rustup.rs/) and a system linker. Skip the first two commands if you already have a checkout. Run the same fictional staff directory with and without the optional export package. Rustup reads the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml).
 
 ```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/opensuitemod/suitemod-platform.git
+cd suitemod-platform
 cargo run --locked -p directory-demo
 cargo run --locked -p directory-demo --features export
 ```
@@ -67,6 +87,8 @@ Harbor during suspension — staff application disabled
 
 After reactivation, Harbor exports the same two records. The demo then revokes the role’s export permission. The manager can still enter Staff, but the next export reports `permission denied`. The demo uses fictional rows, an in-memory directory and standard output. It needs no credentials, network service or database.
 
+Version 0.1.0 is the first Rust release. APIs may change before 1.0. Existing PHP installations have no automatic upgrade path.
+
 ## Verify a change
 
 ```sh
@@ -82,3 +104,7 @@ For a focused check run `cargo test --locked -p suitemod-platform-core`. Open th
 For Administration, follow the [application guide](applications/administration/README.md#verification) for Staff, a clean installation, an independent registration and the populated browser demo. The optional local Suitemod Quality checkout runs those workflows plus the portable core and launcher checks with `./check full --target platform`.
 
 For a self-contained Linux x86_64 preview, [package and test Administration](applications/administration/README.md#package-a-local-preview) with `./applications/administration/run.sh --test-bundle`. The extracted archive uses Python and local Docker Compose. It requires no build tools or neighboring repositories to start.
+
+## Contribute
+
+[Report a bug or request a feature](https://github.com/opensuitemod/suitemod-platform/issues/new/choose) · [Contribution guide](https://github.com/opensuitemod/.github/blob/main/CONTRIBUTING.md) · [Report a security issue privately](https://github.com/opensuitemod/.github/blob/main/SECURITY.md)
