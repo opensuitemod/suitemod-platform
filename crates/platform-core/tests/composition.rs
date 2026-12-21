@@ -264,3 +264,21 @@ fn long_dependency_chains_are_evaluated_without_recursion() {
         .collect();
     assert!(!catalog.resolve(&states).effective["m0"]);
 }
+
+#[test]
+fn a_broken_extension_identifies_the_host_and_preserves_the_module_cause() {
+    use std::error::Error;
+    let orphan = Extension::new("staff", Module::new("payroll").requires("timesheets"));
+    let error = Platform::new([staff()], [orphan]).unwrap_err();
+    assert!(error.to_string().contains("staff"));
+    let cause = error.source().unwrap();
+    assert_eq!(
+        cause.downcast_ref::<ModuleError>(),
+        Some(&ModuleError::MissingDependency {
+            module: "payroll".into(),
+            dependency: "timesheets".into(),
+        })
+    );
+    assert!(cause.to_string().contains("timesheets"));
+    assert!(PlatformError::Unknown("staff".into()).source().is_none());
+}

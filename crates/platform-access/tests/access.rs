@@ -307,3 +307,15 @@ fn immutable_registrations_can_be_shared_by_worker_threads() {
     fn shareable<T: Send + Sync + 'static>() {}
     shareable::<Access>();
 }
+
+#[test]
+fn lookup_errors_keep_the_cause_out_of_the_access_message() {
+    use std::error::Error;
+    let private = "directory failure for internal tenant 301";
+    let error = AccessError::Directory(std::io::Error::other(private));
+    assert!(!error.to_string().contains(private));
+    assert_eq!(error.source().unwrap().to_string(), private);
+    let denied = AccessError::<std::io::Error>::NoMembership;
+    assert!(denied.source().is_none());
+    assert_ne!(denied.to_string(), error.to_string());
+}

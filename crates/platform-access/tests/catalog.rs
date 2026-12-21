@@ -85,3 +85,48 @@ fn reject_duplicate_apps_and_keys_even_if_they_have_the_same_policy() {
         Err(CatalogError::Policy(PolicyError::DuplicatePermission(_)))
     ));
 }
+
+#[test]
+fn required_app_keeps_its_dependency_rules_when_read_from_the_catalog() {
+    use suitemod_platform_core::{Availability, Configuration};
+    let mut app = application();
+    app.required = true;
+    app.permissions = &["book a slot", "view schedule"];
+    app.modules[0].enabled = true;
+    app.modules.push(Feature {
+        id: "reminders",
+        requires: Some("slots"),
+        label: "Reminders",
+        description: "Remind participants.",
+        enabled: false,
+    });
+    let catalog = Catalog::new([app]).unwrap();
+    let host = catalog.access().platform();
+    let mut settings = Configuration::default();
+    let app = &catalog.applications()[0];
+    assert_eq!(
+        host.availability(&settings, app.id, "slots"),
+        Availability::Enabled
+    );
+    assert!(host.set_application(&mut settings, app.id, false).is_err());
+    settings.modules.insert(
+        app.id.into(),
+        [("slots".into(), false), ("reminders".into(), true)].into(),
+    );
+    assert_eq!(
+        host.availability(&settings, app.id, "reminders"),
+        Availability::BlockedBy("slots".into())
+    );
+}
+
+#[test]
+fn registration_diagnostics_identify_the_offending_rule() {
+    let mut app = application();
+    app.permissions = &["book a slot", "book a slot"];
+    let err = Catalog::new([app]).unwrap_err();
+    assert!(matches!(
+        err,
+        CatalogError::Policy(PolicyError::DuplicatePermission(_))
+    ));
+    assert!(err.to_string().contains("book a slot"));
+}
