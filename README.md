@@ -2,6 +2,7 @@
 
 [![Latest GitHub release](https://img.shields.io/github/v/release/opensuitemod/suitemod-platform?logo=github&color=2757cc)](https://github.com/opensuitemod/suitemod-platform/releases/latest)
 [![GitHub Actions on main](https://github.com/opensuitemod/suitemod-platform/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/opensuitemod/suitemod-platform/actions/workflows/verify.yml)
+[![platform crates line coverage](https://raw.githubusercontent.com/opensuitemod/suitemod-platform/coverage/platform-crates.svg)](https://github.com/opensuitemod/suitemod-platform/tree/coverage)
 [![Rust edition 2024](https://img.shields.io/badge/Rust-2024-9a4522?logo=rust)](https://github.com/opensuitemod/suitemod-platform/blob/main/Cargo.toml)
 [![MIT license](https://img.shields.io/github/license/opensuitemod/suitemod-platform?color=53657d)](https://github.com/opensuitemod/suitemod-platform/blob/main/LICENSE)
 
@@ -104,6 +105,16 @@ For a focused check run `cargo test --locked -p suitemod-platform-core`. Open th
 For Administration, follow the [application guide](applications/administration/README.md#verification) for Staff, a clean installation, an independent registration and the populated browser demo. The optional local Suitemod Quality checkout runs those workflows plus the portable core and launcher checks with `./check full --target platform`.
 
 For a self-contained Linux x86_64 preview, [package and test Administration](applications/administration/README.md#package-a-local-preview) with `./applications/administration/run.sh --test-bundle`. The extracted archive uses Python and local Docker Compose. It requires no build tools or neighboring repositories to start.
+
+## Line coverage
+
+The badge covers Rust source in `crates/platform-core` and `crates/platform-access`. The examples, Equipment lending and the Administration host are outside this measurement. [See line counts and the measured commit](https://github.com/opensuitemod/suitemod-platform/tree/coverage). To reproduce the measurement from the repository root, run
+
+```sh
+rustup component add llvm-tools-preview
+cargo install cargo-llvm-cov --version 0.9.4 --locked
+cargo llvm-cov --locked --workspace --all-features
+```
 
 ## Contribute
 
